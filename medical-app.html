@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anatomy Atlas &amp; Diagnosis Game | RenCOSMOS Dev</title>
+<meta name="description" content="Explore human anatomy, study diseases through a symptom-based search, and test your medical knowledge with clinical diagnosis cases in Anatomy Atlas & Diagnosis Game.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: white;
+  color: #111;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* NAVIGATION */
+.top-nav {
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0 25px;
+}
+
+.nav-content {
+  max-width: 1200px;
+  min-height: 65px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+}
+
+.top-nav a {
+  color: #222;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.top-nav a:hover {
+  color: #ff7a1a;
+}
+
+.top-nav .nav-contact {
+  background: #ff7a1a;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 3px;
+}
+
+.top-nav .nav-contact:hover {
+  background: #e9660b;
+  color: white;
+}
+
+/* HERO */
+.hero {
+  background: #dedede;
+  padding: 85px 30px;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 65px;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 17px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.hero h1 {
+  margin: 0 0 22px;
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.hero-text > p:not(.eyebrow) {
+  max-width: 520px;
+  color: #444;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-image {
+  flex: 0 1 430px;
+  min-width: 0;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 23px;
+  background: #ff7a1a;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #e9660b;
+}
+
+/* INTRODUCTION */
+.introduction {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 95px 30px 75px;
+  text-align: center;
+}
+
+.introduction h2 {
+  margin: 0 0 22px;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.introduction p {
+  margin: 0 auto 16px;
+  color: #444;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+/* FEATURES */
+.features {
+  padding: 65px 30px 100px;
+  background: #f7f7f7;
+}
+
+.features-heading {
+  max-width: 800px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.features-heading h2 {
+  margin: 0 0 15px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.features-heading p {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.feature {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 55px 0;
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.feature:last-child {
+  border-bottom: none;
+}
+
+.feature.reverse {
+  flex-direction: row-reverse;
+}
+
+.feature-number {
+  display: block;
+  margin-bottom: 15px;
+  color: #ff7a1a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.feature-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature-text h3 {
+  margin: 0 0 18px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.feature-text p {
+  margin: 0 0 15px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.feature-visual {
+  flex: 0 1 390px;
+  min-width: 0;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  border: 1px solid #eeeeee;
+}
+
+.feature-symbol {
+  color: #ff7a1a;
+  font-size: 75px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* AUDIENCE */
+.audience {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 85px 30px;
+  text-align: center;
+}
+
+.audience h2 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.audience p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+/* DISCLAIMER */
+.notice {
+  max-width: 900px;
+  margin: 0 auto 85px;
+  padding: 25px 30px;
+  background: #f7f7f7;
+  border-left: 3px solid #ff7a1a;
+}
+
+.notice h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.notice p {
+  margin: 0;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* DOWNLOAD */
+.download {
+  background: #dedede;
+  padding: 80px 25px;
+  text-align: center;
+}
+
+.download-content {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.download h2 {
+  margin: 0 0 18px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.download p {
+  margin: 0 auto;
+  max-width: 620px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+.footer {
+  background: url("assets/footer.png") center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+  position: relative;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.footer-content {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-top: 22px;
+}
+
+.footer-links a {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  opacity: 0.65;
+}
+
+.footer small {
+  display: block;
+  margin-top: 20px;
+  opacity: 0.8;
+  font-size: 11px;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .top-nav {
+    padding: 0 12px;
+  }
+
+  .nav-content {
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 13px 18px;
+    padding: 15px 0;
+  }
+
+  .top-nav a {
+    font-size: 11px;
+  }
+
+  .top-nav .nav-contact {
+    padding: 8px 12px;
+  }
+
+  .hero {
+    padding: 55px 22px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-text > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+
+  .hero-image {
+    flex: none;
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .introduction {
+    padding: 65px 23px;
+  }
+
+  .introduction h2,
+  .features-heading h2 {
+    font-size: 25px;
+  }
+
+  .features {
+    padding: 55px 22px;
+  }
+
+  .feature,
+  .feature.reverse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    padding: 42px 0;
+  }
+
+  .feature-text h3 {
+    font-size: 23px;
+  }
+
+  .feature-visual {
+    flex: none;
+    min-height: 170px;
+  }
+
+  .feature-symbol {
+    font-size: 60px;
+  }
+
+  .audience {
+    padding: 65px 23px;
+  }
+
+  .notice {
+    margin: 0 22px 60px;
+    padding: 22px;
+  }
+
+  .download {
+    padding: 65px 22px;
+  }
+
+  .download h2 {
+    font-size: 27px;
+  }
+
+  .footer {
+    padding: 55px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-content">
+
+    <a href="index.html">HOME</a>
+    <a href="medical-app.html">MEDICAL APP</a>
+    <a href="#introduction">ABOUT THE APP</a>
+    <a href="#features">FEATURES</a>
+    <a href="#download" class="nav-contact">DOWNLOAD</a>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <p class="eyebrow">MEDICINE LEARNING HUB</p>
+
+      <h1>Anatomy Atlas &amp; Diagnosis Game</h1>
+
+      <p>
+        Explore the human body, learn about diseases, and challenge
+        your medical knowledge through interactive clinical cases.
+        An educational application designed to bring anatomy,
+        pathology, and clinical reasoning together in one place.
+      </p>
+
+      <a class="btn"
+         href="https://play.google.com/store/apps/details?id=com.rencosmos.humanbodymedicalatlas"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOWNLOAD ON GOOGLE PLAY
+      </a>
+    </div>
+
+    <div class="hero-image">
+      <img src="app1.png"
+           alt="Anatomy Atlas & Diagnosis Game application preview">
+    </div>
+
+  </div>
+</header>
+
+<!-- INTRODUCTION -->
+<section class="introduction" id="introduction">
+
+  <p class="eyebrow">ONE APP, THREE LEARNING TOOLS</p>
+
+  <h2>Learn Anatomy. Explore Pathology. Test Your Knowledge.</h2>
+
+  <p>
+    Anatomy Atlas &amp; Diagnosis Game is an educational medical
+    application developed for students of medicine, nursing,
+    and other health-related fields, as well as anyone interested
+    in learning about the human body and medical conditions.
+  </p>
+
+  <p>
+    The application brings together three complementary
+    learning experiences: an anatomical atlas for exploring
+    the structures of the human body, a pathology section
+    for studying diseases and symptoms, and a clinical
+    diagnosis game that challenges users to apply their
+    knowledge to medical cases.
+  </p>
+
+  <p>
+    Each section offers a different way to approach medical
+    learning, allowing users to explore anatomical information,
+    review disease-related concepts, and practice clinical
+    reasoning in an educational environment.
+  </p>
+
+</section>
+
+<!-- MAIN FEATURES -->
+<section class="features" id="features">
+
+  <div class="features-heading">
+    <p class="eyebrow">EXPLORE THE APPLICATION</p>
+
+    <h2>Three Main Features</h2>
+
+    <p>
+      Discover the three main sections and how each one
+      contributes to the learning experience.
+    </p>
+  </div>
+
+  <!-- ANATOMY ATLAS -->
+  <article class="feature">
+
+    <div class="feature-text">
+      <span class="feature-number">01 / ANATOMY</span>
+
+      <h3>Anatomy Atlas</h3>
+
+      <p>
+        Explore the human body through an anatomical atlas
+        organized by body systems and anatomical structures.
+        This section is designed to help users study the
+        organization of the human body and become familiar
+        with its different components.
+      </p>
+
+      <p>
+        The atlas features detailed medical illustrations
+        that support the identification and study of anatomical
+        structures. Users can explore different regions and
+        systems of the body, making it a useful visual resource
+        for reviewing anatomy.
+      </p>
+
+      <p>
+        From bones and muscles to other anatomical systems,
+        the atlas provides a visual approach to understanding
+        the structures that make up the human body.
+      </p>
+    </div>
+
+    <div class="feature-visual">
+      <span class="feature-symbol" aria-hidden="true">01</span>
+    </div>
+
+  </article>
+
+  <!-- PATHOLOGY -->
+  <article class="feature reverse">
+
+    <div class="feature-text">
+      <span class="feature-number">02 / PATHOLOGY</span>
+
+      <h3>Diseases &amp; Symptom Search</h3>
+
+      <p>
+        The Pathology section provides educational information
+        about diseases and medical conditions. It is designed
+        to help users review pathology topics and explore
+        relationships between symptoms and different conditions.
+      </p>
+
+      <p>
+        One of its main tools is a symptom-based search system.
+        Users can look up symptoms to explore related medical
+        conditions and find relevant educational information.
+        This offers an additional way to approach the study
+        of diseases beyond browsing topics individually.
+      </p>
+
+      <p>
+        By bringing disease-related information and symptom
+        search together, this section supports the review
+        of pathology concepts and encourages further study.
+      </p>
+    </div>
+
+    <div class="feature-visual">
+      <span class="feature-symbol" aria-hidden="true">02</span>
+    </div>
+
+  </article>
+
+  <!-- GUESS THE DIAGNOSIS -->
+  <article class="feature">
+
+    <div class="feature-text">
+      <span class="feature-number">03 / CLINICAL CHALLENGE</span>
+
+      <h3>Guess the Diagnosis</h3>
+
+      <p>
+        Put your medical knowledge to the test with an
+        educational clinical diagnosis game. This section
+        presents medical cases that challenge users to
+        analyze the information provided and select
+        the most appropriate answer from multiple choices.
+      </p>
+
+      <p>
+        Cases include medical images and clinical questions,
+        creating an interactive experience that encourages
+        users to connect medical knowledge with clinical
+        scenarios.
+      </p>
+
+      <p>
+        The game also includes lives, coins, and global
+        and country-based leaderboards, adding progression
+        and a competitive element to the learning experience.
+      </p>
+
+      <p>
+        It is an opportunity to review concepts, challenge
+        yourself, and strengthen your familiarity with
+        medical topics through educational practice.
+      </p>
+    </div>
+
+    <div class="feature-visual">
+      <span class="feature-symbol" aria-hidden="true">03</span>
+    </div>
+
+  </article>
+
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience">
+
+  <p class="eyebrow">WHO IS IT FOR?</p>
+
+  <h2>Designed for Medical Learning</h2>
+
+  <p>
+    Anatomy Atlas &amp; Diagnosis Game is intended for
+    students of medicine, nursing, and other health-related
+    disciplines, as well as healthcare enthusiasts interested
+    in human anatomy and pathology.
+  </p>
+
+  <p>
+    Whether you want to review anatomical structures,
+    explore information about diseases, or challenge
+    yourself with clinical cases, the application brings
+    these learning tools together in one educational resource.
+  </p>
+
+</section>
+
+<!-- EDUCATIONAL DISCLAIMER -->
+<section class="notice">
+
+  <h2>Educational Disclaimer</h2>
+
+  <p>
+    Anatomy Atlas &amp; Diagnosis Game is intended solely
+    for educational and informational purposes. The content
+    and tools provided by the application do not constitute
+    medical advice, diagnosis, or treatment. The application
+    should not be used as a substitute for professional
+    medical care, clinical evaluation, or the judgment
+    of qualified healthcare professionals.
+  </p>
+
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download" id="download">
+
+  <div class="download-content">
+
+    <p class="eyebrow">START EXPLORING</p>
+
+    <h2>Discover a New Way to Study Medicine</h2>
+
+    <p>
+      Explore anatomical structures, study diseases,
+      and challenge your knowledge with educational
+      clinical cases.
+    </p>
+
+    <a class="btn"
+       href="https://play.google.com/store/apps/details?id=com.rencosmos.humanbodymedicalatlas"
+       target="_blank"
+       rel="noopener noreferrer">
+      DOWNLOAD ON GOOGLE PLAY
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+
+    <p>We want to stay in touch with you.</p>
+
+    <div class="footer-links">
+
+      <a href="index.html">Home</a>
+
+      <a href="https://www.instagram.com/rencosmosdev/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <a href="privacy.html">Privacy Policy</a>
+
+      <a href="contact.html">Contact</a>
+
+    </div>
+
+    <small>© 2026 RenCOSMOS Dev. All rights reserved.</small>
+
+  </div>
+</footer>
+
+</body>
+</html>
