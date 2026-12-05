@@ -66,6 +66,71 @@ img {
   line-height: 1.8;
 }
 
+/* TOP NAVIGATION */
+.top-nav {
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0 25px;
+}
+
+.nav-content {
+  max-width: 1200px;
+  min-height: 65px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+}
+
+.top-nav a {
+  color: #222;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.top-nav a:hover {
+  color: #ff7a1a;
+}
+
+.top-nav .nav-contact {
+  background: #ff7a1a;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 3px;
+}
+
+.top-nav .nav-contact:hover {
+  background: #e9660b;
+  color: white;
+}
+
+/* NAVIGATION ON MOBILE */
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 0 12px;
+  }
+
+  .nav-content {
+    min-height: 60px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px 20px;
+    padding: 15px 0;
+  }
+
+  .top-nav a {
+    font-size: 11px;
+  }
+
+  .top-nav .nav-contact {
+    padding: 8px 12px;
+  }
+}
+
 /* BIG TEXT SECTION */
 .split {
   display: flex;
@@ -317,6 +382,26 @@ img {
   line-height: 1.8;
 }
 
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-top: 22px;
+}
+
+.footer-links a {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer-links a:hover {
+  opacity: 0.65;
+}
+
 .footer small {
   display: block;
   margin-top: 10px;
@@ -524,7 +609,28 @@ img {
 
 <body>
 
+
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-content">
+
+    <a href="index.html">HOME</a>
+
+    <a href="#project">OUR APP</a>
+
+    <a href="#about">ABOUT</a>
+
+    <a href="#patreon">SUPPORT</a>
+
+    <a href="contact.html" class="nav-contact">CONTACT</a>
+
+  </div>
+</nav>
+
 <!-- HERO -->
+
 <section class="hero">
   <img src="hero.png" alt="RenCOSMOS logo">
 
@@ -547,7 +653,7 @@ img {
 </section>
 
 <!-- PROJECT -->
-<section class="project">
+<section class="project" id="project">
   <img src="app1.png" alt="Anatomy Atlas & Diagnosis Game app preview">
 
   <div class="text">
@@ -591,7 +697,7 @@ img {
 </section>
 
 <!-- ABOUT -->
-<section class="about">
+<section class="about" id="about">
   <h2>Who we are</h2>
 
   <p>
@@ -602,7 +708,7 @@ img {
 </section>
 
 <!-- PATREON -->
-<section class="patreon">
+<section class="patreon" id="patreon">
   <div class="patreon-content">
 
     <p class="patreon-label">💖 Support our mission</p>
@@ -670,13 +776,36 @@ img {
   </div>
 </section>
 
+
 <!-- FOOTER -->
-<section class="footer">
+<footer class="footer">
   <div class="footer-content">
-    <p>We want to stay in touch with you: Instagram @rencosmosdev</p>
-    <small>© 2026 RenCOSMOS. All rights reserved.</small>
+
+    <p>We want to stay in touch with you.</p>
+
+    <div class="footer-links">
+
+      <a href="https://www.instagram.com/rencosmosdev/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <a href="privacy.html">
+        Privacy Policy
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
+    </div>
+
+    <small>© 2026 RenCOSMOS Dev. All rights reserved.</small>
+
   </div>
-</section>
+</footer>
+
 
 </body>
 </html>
